@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'rs.reza.pub'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+apply plugin: 'application'
+
+application {
+    mainClass = "rs.reza.pub.loading_native_library.Main"
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+application {
+   applicationDefaultJvmArgs = ["--enable-native-access=ALL-UNNAMED"]
+}
+
+test {
+    useJUnitPlatform()
+}
